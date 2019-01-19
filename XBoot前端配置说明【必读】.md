@@ -1,0 +1,92 @@
+### 开发相关
+> 由于权限菜单按钮设计 仅支持2级菜单 一级菜单下没子菜单将不会显示；为避免多次点击，且满足直接点击一级菜单跳转需求，一级菜单下只有1个二级菜单时直接显示该二级菜单，并非BUG
+- UI组件使用详见[iView官网文档](https://www.iviewui.com/docs/guide/install)
+- Vue Cli 3.0 配置文件在 `vue.config.js`中，[官方中文配置文档](https://github.com/vuejs/vue-cli/tree/dev/docs/zh/config)
+- Tag标签页面缓存说明
+    - 由于已使用已使用`keep-alive`组件（Main.vue中），当且仅当组件name名与菜单路由中配置的路由名一致时页面缓存生效
+    - 不想要缓存的页面还可以在`/src/store/modules/app.js`中的`dontCache`配置，将页面的name属性值配置进数组即可
+- api接口建议统一放在`src/api`文件夹下统一引用方便管理，也可全局使用封装挂载好的请求方法，如`this.getRequest、this.postRequest`等
+- 权限按钮或其他内容显示控制自定义标签：`v-has`，使用示例：
+    ```
+    <Button v-has="'add'">添加按钮</Button>
+    <Button v-has="'edit'">编辑按钮</Button>
+    <Button v-has="'delete'">删除按钮</Button>
+    <div v-has="'view'">需要view权限的界面内容</div>
+    ```
+    - js中权限判断示例
+    ```
+    if(this.$route.meta.permTypes.includes("edit")){
+        return ... ...
+    }else{
+        return ... ...
+    }
+    ```
+- 完整版
+    - 根据角色全局控制权限显示自定义标签：`v-hasRole`，使用示例：
+    ```
+    <Button v-has="'ROLE_ADMIN'">添加按钮</Button>
+    ```
+    - 表格中或js中判断使用
+    ```
+    if(this.getStore('roles').includes("ROLE_ADMIN")){
+        ... ...
+    }
+    ```
+    - [Vaptcha人机验证码配置使用](https://github.com/Exrick/x-boot/wiki/vaptcha%E4%BA%BA%E6%9C%BA%E9%AA%8C%E8%AF%81%E7%A0%81%E9%85%8D%E7%BD%AE%E4%BD%BF%E7%94%A8)
+    - 其余配置全在后台配置即可
+
+- 部署Nginx完整配置示例参考
+```
+    server {
+        listen       80;
+        server_name  localhost;
+
+        location / {
+            if (!-e $request_filename) {
+                rewrite ^(.*)$ /index.html?s=$1 last;
+                break;
+            }
+            root   xboot;
+            index  index.html;
+        }
+
+        location /xboot/ {
+            proxy_pass http://127.0.0.1:8888;
+        }
+        location /swagger-ui.html {
+            proxy_pass http://127.0.0.1:8888;
+        }
+        location /swagger-resources {
+            proxy_pass http://127.0.0.1:8888;
+        }
+        location /swagger {
+            proxy_pass http://127.0.0.1:8888;
+        }
+        location /webjars {
+            proxy_pass http://127.0.0.1:8888;
+        }
+        location /v2 {
+            proxy_pass http://127.0.0.1:8888;
+        }
+        location /druid {
+            proxy_pass http://127.0.0.1:8888;
+        }
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header REMOTE-HOST $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+
+        client_max_body_size 5m;
+
+        error_page   500 502 503 504 404  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
+
+    }
+```
+### 部署优化
+- 将打包生成的较大的js文件放置CDN或着带宽较快的服务器上或者第三方平台（如七牛云），更换相应index.html中js链接
