@@ -1,5 +1,7 @@
 ### 开发相关
 > 由于权限菜单按钮设计 仅支持2级菜单 一级菜单下没子菜单将不会显示；为避免多次点击，且满足直接点击一级菜单跳转需求，一级菜单下只有1个二级菜单时直接显示该二级菜单，并非BUG
+- 如何实现三级菜单？
+    - 请使用Tab组件，详见系统监控-操作日志管理页面，将每个tab内容封装成单独组件即可，用户使用体验更佳
 - UI组件使用详见[iView官网文档](https://www.iviewui.com/docs/guide/install)
 - Vue Cli 3.0 配置文件在 `vue.config.js`中，[官方中文配置文档](https://github.com/vuejs/vue-cli/tree/dev/docs/zh/config)
 - Tag标签页面缓存说明
@@ -36,7 +38,7 @@
     ```
     <Button v-has="'ROLE_ADMIN'">添加按钮</Button>
     ```
-    - 表格中或js中判断使用
+    - js中判断使用
     ```
     if(this.getStore('roles').includes("ROLE_ADMIN")){
         ... ...
