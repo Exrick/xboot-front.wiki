@@ -44,15 +44,16 @@
         ... ...
     }
     ```
-    - [Vaptcha人机验证码配置使用](https://github.com/Exrick/x-boot/wiki/vaptcha%E4%BA%BA%E6%9C%BA%E9%AA%8C%E8%AF%81%E7%A0%81%E9%85%8D%E7%BD%AE%E4%BD%BF%E7%94%A8)
-    - 其余配置全在后台配置即可
-
+- [Vaptcha人机验证码配置使用](https://github.com/Exrick/x-boot/wiki/vaptcha%E4%BA%BA%E6%9C%BA%E9%AA%8C%E8%AF%81%E7%A0%81%E9%85%8D%E7%BD%AE%E4%BD%BF%E7%94%A8)
+> 其余配置全在后台配置即可
+### 部署
 - 部署Nginx完整配置示例参考
 ```
     server {
         listen       80;
         server_name  localhost;
 
+        # Vue路由模式为history需添加的配置
         location / {
             if (!-e $request_filename) {
                 rewrite ^(.*)$ /index.html?s=$1 last;
@@ -83,7 +84,16 @@
         location /druid {
             proxy_pass http://127.0.0.1:8888;
         }
+        # 完整版使用到Activiti工作流设计器需加入以下配置
+        location /modeler.html {
+            proxy_pass http://127.0.0.1:8888;
+         }
+        location /editor-app {
+            proxy_pass http://127.0.0.1:8888;
+        }
+        # 以上为完整版需要加的反向代理转发路径规则
 
+        # 获取真实IP以及Websocket需添加的配置
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header REMOTE-HOST $remote_addr;
@@ -91,6 +101,7 @@
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
 
+        # 客户端Body大小限制（文件上传大小限制配置）
         client_max_body_size 5m;
 
         error_page   500 502 503 504 404  /50x.html;
