@@ -16,6 +16,18 @@
     - 配置后记得在角色管理中给用户配置菜单权限（分配后菜单实时刷新显示，无需刷新页面）
 
     ![WX20190120-213049@2x.png](https://i.loli.net/2019/01/20/5c447817c0679.png)
+
+- 固定路由配置，详见文件文件`src/router/router.js`
+- 路由守卫，可配置一些不需要登录访问的路由菜单，详见文件`src/router/index.js`
+```javascript
+// 白名单
+if (to.name  !==  'login'  &&  to.name  !==  'regist'  &&  to.name  !==  'regist-result') {
+    // 判断是否已经登录且前往的页面不是登录页
+    next({
+    name:  'login'
+    });
+}
+```
     
 - 权限按钮或其他内容显示控制自定义标签：`v-has`，使用示例：
     ```
