@@ -124,7 +124,7 @@ if (to.name  !==  'login'  &&  to.name  !==  'regist'  &&  to.name  !==  'regist
     }
 ```
 ### 部署优化
-### 第三方库引用CDN
+#### 第三方库引用CDN
 - 对于`vue`、`vue-router`、`vuex`、`axios`和`iView`等不经常改动的第三方库，我们不对他们进行打包，通过`CDN`引入，可以减少代码的大小
 - 配置`vue.config.js`
 ``` javascript
@@ -152,9 +152,9 @@ module.exports = {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/iview/3.4.1/iview.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/iview/3.4.1/styles/iview.css" />
 ```
-### 全站CDN
+#### 全站CDN
 - 由于动态路由导致打包后部分文件较大，因此可将打包生成的较大的js或css文件放置CDN或着带宽较快的服务器上或者第三方平台（如七牛云），更换相应index.html中js链接
-### 开启GZIP
+#### 开启GZIP
 -   安装 [compression-webpack-plugin](https://github.com/webpack-contrib/compression-webpack-plugin) 插件
 
 ~~~
